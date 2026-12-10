@@ -1,16 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="cl.duoc.goldenrichfinal.Controller.VehiculoController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<BorderPane prefHeight="600.0" prefWidth="1050.0"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.goldenrichfinal.Controller.VehiculoController">
+    <top>
+        <VBox style="-fx-padding: 12 15 12 15; -fx-background-color: #dcdcdc; -fx-border-color: #bbbbbb; -fx-border-width: 0 0 1 0;">
+            <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Automotora Golden Rich" />
+            <Label style="-fx-font-size: 12px; -fx-text-fill: #555555;" text="Registro de Vehículos y Proveedores" />
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="10.0">
+            <padding>
+                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label minWidth="55.0" text="Buscar:" />
+                <TextField fx:id="txtBuscar" prefWidth="190.0" />
+                <Label minWidth="38.0" text="Tipo:" />
+                <ComboBox fx:id="cmbFiltroTipo" prefWidth="130.0" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button minWidth="95.0" onAction="#verPromocion" text="Ver Promo" />
+                <Button minWidth="115.0" onAction="#abrirFormularioNuevo" text="Nuevo Vehículo" />
+                <Button minWidth="80.0" onAction="#abrirFormularioEditar" text="Editar" />
+                <Button minWidth="80.0" onAction="#eliminarVehiculo" text="Eliminar" />
+            </HBox>
+            <TableView fx:id="tablaVehiculos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" prefWidth="90.0" text="Código" />
+                    <TableColumn fx:id="colTipo" prefWidth="95.0" text="Tipo" />
+                    <TableColumn fx:id="colMarca" prefWidth="100.0" text="Marca" />
+                    <TableColumn fx:id="colModelo" prefWidth="105.0" text="Modelo" />
+                    <TableColumn fx:id="colProveedor" prefWidth="240.0" text="Proveedor" />
+                    <TableColumn fx:id="colFecha" prefWidth="105.0" text="Ingreso" />
+                    <TableColumn fx:id="colEstado" prefWidth="120.0" text="Estado" />
+                    <TableColumn fx:id="colPrecioFinal" prefWidth="130.0" text="Precio Final" />
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
