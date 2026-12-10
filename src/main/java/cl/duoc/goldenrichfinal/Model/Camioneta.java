@@ -1,4 +1,5 @@
 package cl.duoc.goldenrichfinal.Model;
+
 import java.time.LocalDate;
 
 public class Camioneta extends Vehiculo {
@@ -49,4 +50,5 @@ public class Camioneta extends Vehiculo {
         this.tipoCabina = tipoCabina;
     }
 }
+
 
