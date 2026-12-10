@@ -384,8 +384,11 @@ public class VehiculoController {
         ScrollPane scroll = new ScrollPane(contenedor);
         scroll.setFitToWidth(true);
 
-        stage.setScene(new Scene(scroll, 460, 640));
+        Scene modalScene = new Scene(scroll, 460, 640);
+        modalScene.getStylesheets().add(getClass().getResource("/cl/duoc/goldenrichfinal/estilos.css").toExternalForm());
+        stage.setScene(modalScene);
         stage.showAndWait();
+
     }
 
     @FXML

@@ -12,7 +12,8 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("Vehiculo-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 1366, 768);
-        stage.setTitle("Hello!");
+        scene.getStylesheets().add(App.class.getResource("estilos.css").toExternalForm());
+        stage.setTitle("Automotora Golden Rich");
         stage.setScene(scene);
         stage.show();
     }
