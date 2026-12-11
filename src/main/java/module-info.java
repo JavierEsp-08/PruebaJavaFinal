@@ -10,4 +10,5 @@ module cl.duoc.goldenrichfinal {
     exports cl.duoc.goldenrichfinal;
     exports cl.duoc.goldenrichfinal.Controller;
     exports cl.duoc.goldenrichfinal.Model;
+    exports cl.duoc.goldenrichfinal.Repository;
 }
