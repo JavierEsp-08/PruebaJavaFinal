@@ -26,17 +26,27 @@ import java.util.Optional;
 
 public class VehiculoController {
 
-    @FXML private TextField txtBuscar;
-    @FXML private ComboBox<String> cmbFiltroTipo;
-    @FXML private TableView<Vehiculo> tablaVehiculos;
-    @FXML private TableColumn<Vehiculo, String> colCodigo;
-    @FXML private TableColumn<Vehiculo, String> colTipo;
-    @FXML private TableColumn<Vehiculo, String> colMarca;
-    @FXML private TableColumn<Vehiculo, String> colModelo;
-    @FXML private TableColumn<Vehiculo, String> colProveedor;
-    @FXML private TableColumn<Vehiculo, LocalDate> colFecha;
-    @FXML private TableColumn<Vehiculo, String> colEstado;
-    @FXML private TableColumn<Vehiculo, String> colPrecioFinal;
+    public Label labelTitulo;
+    public Label labelSubtitulo;
+    public Label labelBuscar;
+    public Label labelTipo;
+    public Button buttonPromo;
+    public Button buttonNuevo;
+    public Button buttonEditar;
+    public Button buttonEliminar;
+
+
+    @FXML private TextField textFieldBuscar;
+    @FXML private ComboBox<String> comboBoxTipo;
+    @FXML private TableView<Vehiculo> tableViewVehiculos;
+    @FXML private TableColumn<Vehiculo, String> tableColumnCodigo;
+    @FXML private TableColumn<Vehiculo, String> tableColumnTipo;
+    @FXML private TableColumn<Vehiculo, String> tableColumnMarca;
+    @FXML private TableColumn<Vehiculo, String> tableColumnModelo;
+    @FXML private TableColumn<Vehiculo, String> tableColumnProveedor;
+    @FXML private TableColumn<Vehiculo, LocalDate> tableColumnFecha;
+    @FXML private TableColumn<Vehiculo, String> tableColumnEstado;
+    @FXML private TableColumn<Vehiculo, String> tableColumnPrecioFinal;
 
     private final VehiculoRepository repository = new VehiculoRepository();
     private final ObservableList<Vehiculo> listaVehiculos = FXCollections.observableArrayList();
@@ -45,29 +55,29 @@ public class VehiculoController {
 
     @FXML
     public void initialize() {
-        cmbFiltroTipo.setItems(FXCollections.observableArrayList("Todos", "Automóvil", "SUV", "Camioneta"));
-        cmbFiltroTipo.setValue("Todos");
+        comboBoxTipo.setItems(FXCollections.observableArrayList("Todos", "Automóvil", "SUV", "Camioneta"));
+        comboBoxTipo.setValue("Todos");
 
         configurarColumnas();
 
         listaFiltrada = new FilteredList<>(listaVehiculos, p -> true);
-        tablaVehiculos.setItems(listaFiltrada);
+        tableViewVehiculos.setItems(listaFiltrada);
 
-        txtBuscar.textProperty().addListener((obs, oldVal, newVal) -> aplicarFiltros());
-        cmbFiltroTipo.valueProperty().addListener((obs, oldVal, newVal) -> aplicarFiltros());
+        textFieldBuscar.textProperty().addListener((obs, oldVal, newVal) -> aplicarFiltros());
+        comboBoxTipo.valueProperty().addListener((obs, oldVal, newVal) -> aplicarFiltros());
 
         cargarDatos();
     }
 
     private void configurarColumnas() {
-        colCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigo()));
-        colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipo()));
-        colMarca.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getMarca()));
-        colModelo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getModelo()));
-        colProveedor.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDescripcionProveedor()));
-        colFecha.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getFechaIngreso()));
-        colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstadoComercial()));
-        colPrecioFinal.setCellValueFactory(c -> new SimpleStringProperty(formatoMoneda.format(c.getValue().calcularPrecioFinal())));
+        tableColumnCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigo()));
+        tableColumnTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipo()));
+        tableColumnMarca.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getMarca()));
+        tableColumnModelo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getModelo()));
+        tableColumnProveedor.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDescripcionProveedor()));
+        tableColumnFecha.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getFechaIngreso()));
+        tableColumnEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstadoComercial()));
+        tableColumnPrecioFinal.setCellValueFactory(c -> new SimpleStringProperty(formatoMoneda.format(c.getValue().calcularPrecioFinal())));
     }
 
     public void cargarDatos() {
@@ -80,8 +90,8 @@ public class VehiculoController {
     }
 
     private void aplicarFiltros() {
-        String texto = txtBuscar.getText() == null ? "" : txtBuscar.getText().trim().toLowerCase();
-        String tipoSeleccionado = cmbFiltroTipo.getValue();
+        String texto = textFieldBuscar.getText() == null ? "" : textFieldBuscar.getText().trim().toLowerCase();
+        String tipoSeleccionado = comboBoxTipo.getValue();
 
         listaFiltrada.setPredicate(v -> {
             boolean coincideTipo = tipoSeleccionado == null || "Todos".equals(tipoSeleccionado)
@@ -102,7 +112,7 @@ public class VehiculoController {
 
     @FXML
     private void abrirFormularioEditar() {
-        Vehiculo seleccionado = tablaVehiculos.getSelectionModel().getSelectedItem();
+        Vehiculo seleccionado = tableViewVehiculos.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
             mostrarAlerta(Alert.AlertType.WARNING, "Selección requerida", "Seleccione un vehículo de la tabla para editar.");
             return;
@@ -393,7 +403,7 @@ public class VehiculoController {
 
     @FXML
     private void eliminarVehiculo() {
-        Vehiculo seleccionado = tablaVehiculos.getSelectionModel().getSelectedItem();
+        Vehiculo seleccionado = tableViewVehiculos.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
             mostrarAlerta(Alert.AlertType.WARNING, "Selección requerida", "Seleccione un vehículo de la tabla para eliminar.");
             return;
@@ -418,7 +428,7 @@ public class VehiculoController {
 
     @FXML
     private void verPromocion() {
-        Vehiculo seleccionado = tablaVehiculos.getSelectionModel().getSelectedItem();
+        Vehiculo seleccionado = tableViewVehiculos.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
             mostrarAlerta(Alert.AlertType.WARNING, "Selección requerida", "Seleccione un vehículo de la tabla.");
             return;
